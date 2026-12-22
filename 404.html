@@ -5,20 +5,33 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <title>Page not found | Maison Oliva</title>
-  <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
 
-  <!-- This page can appear at any web address, so its styles are kept inside it
-       and its links start with "/". The link and fonts work once the site is online. -->
+  <!-- This page can appear at any web address, so the browser must be told where the site starts.
+       GitHub Pages puts a site in a folder, such as /maison-oliva/. Other hosts put it at "/". -->
+  <script>
+    if (location.protocol !== "file:") {
+      const folder = location.hostname.endsWith(".github.io")
+        ? "/" + location.pathname.split("/")[1] + "/"
+        : "/";
+      const base = document.createElement("base");
+      base.href = folder;
+      document.head.append(base);
+    }
+  </script>
+
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+
+  <!-- The styles are kept inside this page, so it stays complete on its own -->
   <style>
     @font-face {
       font-family: "Marcellus";
-      src: url("/assets/fonts/marcellus.woff2") format("woff2");
+      src: url("assets/fonts/marcellus.woff2") format("woff2");
       font-display: swap;
     }
 
     @font-face {
       font-family: "Hanken Grotesk";
-      src: url("/assets/fonts/hanken-grotesk.woff2") format("woff2");
+      src: url("assets/fonts/hanken-grotesk.woff2") format("woff2");
       font-weight: 100 900;
       font-display: swap;
     }
@@ -91,7 +104,7 @@
   <main>
     <h1>This table does not exist.</h1>
     <p>The page may have moved, or the address may have a typing mistake.</p>
-    <a href="/">Back to Maison Oliva</a>
+    <a href="index.html">Back to Maison Oliva</a>
   </main>
 </body>
 </html>
