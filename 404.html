@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Page not found | Maison Oliva</title>
+  <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+
+  <!-- This page can appear at any web address, so its styles are kept inside it
+       and its links start with "/". The link and fonts work once the site is online. -->
+  <style>
+    @font-face {
+      font-family: "Marcellus";
+      src: url("/assets/fonts/marcellus.woff2") format("woff2");
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Hanken Grotesk";
+      src: url("/assets/fonts/hanken-grotesk.woff2") format("woff2");
+      font-weight: 100 900;
+      font-display: swap;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      position: relative;
+      display: grid;
+      align-content: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 4rem clamp(1.25rem, 8vw, 8rem);
+      overflow: hidden;
+      background: #3f4a2b;
+      color: #f7f1e4;
+      font: 1.125rem/1.6 "Hanken Grotesk", "Segoe UI", system-ui, sans-serif;
+    }
+
+    /* The olive outline from the rest of the site */
+    body::before {
+      content: "";
+      position: absolute;
+      top: 12vh;
+      right: -8vw;
+      width: 70vh;
+      aspect-ratio: 4 / 5;
+      border: 2px solid #c6a46c;
+      border-radius: 50%;
+      opacity: 0.6;
+      transform: rotate(24deg);
+    }
+
+    main {
+      position: relative;
+      max-width: 34rem;
+    }
+
+    h1 {
+      margin: 0;
+      font: 400 clamp(2.5rem, 7vw, 5rem) / 1.06 "Marcellus", Palatino, serif;
+    }
+
+    p {
+      margin: 1.5rem 0 2rem;
+    }
+
+    a {
+      display: inline-block;
+      padding: 0.95rem 1.8rem;
+      background: #c6a46c;
+      color: #23261c;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    a:hover {
+      background: #d8bb88;
+    }
+
+    a:focus-visible {
+      outline: 3px solid #c6a46c;
+      outline-offset: 4px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>This table does not exist.</h1>
+    <p>The page may have moved, or the address may have a typing mistake.</p>
+    <a href="/">Back to Maison Oliva</a>
+  </main>
+</body>
+</html>
