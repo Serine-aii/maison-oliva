@@ -1,0 +1,78 @@
+/* TOKENS: the design values used by every other file.
+   To restyle the site for a client, start here. */
+
+@font-face {
+  font-family: "Marcellus";
+  src: url("../assets/fonts/marcellus.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap; /* show text at once, then swap in the font */
+}
+
+@font-face {
+  font-family: "Hanken Grotesk";
+  src: url("../assets/fonts/hanken-grotesk.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  /* Colours */
+  --grove: #3f4a2b; /* first screen, main buttons */
+  --cream: #f7f1e4; /* page background, text on green */
+  --linen: #eadfc9; /* alternate section background */
+  --gold: #c6a46c; /* details and buttons on green, never text on cream */
+  --gold-light: #d8bb88; /* gold button when hovered */
+  --clay: #964526; /* form errors */
+  --ink: #23261c; /* main text */
+  --ink-soft: #5a5c4c; /* secondary text */
+
+  --line: #d6c8ab; /* thin dividing lines on cream */
+
+  /* Fonts */
+  --font-heading: "Marcellus", "Palatino Linotype", Palatino, serif;
+  --font-body: "Hanken Grotesk", "Segoe UI", system-ui, sans-serif;
+
+  /* Text sizes. clamp(smallest, fluid, largest) grows with the screen. */
+  --text-small: 0.9375rem;
+  --text-body: 1.125rem;
+  --text-intro: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
+  --text-h2: clamp(2.5rem, 2rem + 2.2vw, 4.25rem);
+
+  --text-h3: clamp(1.75rem, 1.5rem + 1vw, 2.5rem);
+  --text-lead: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+
+  /* Spacing steps */
+  --space-1: 0.5rem; /*   8px */
+  --space-2: 1rem; /*  16px */
+  --space-3: 1.5rem; /*  24px */
+  --space-4: 2.5rem; /*  40px */
+  --space-5: 4rem; /*  64px */
+  --space-6: 6.5rem; /* 104px */
+  --space-section: clamp(
+    4.5rem,
+    9vw,
+    8.5rem
+  ); /* above and below each section */
+
+  /* Layout */
+  --page-width: 108rem; /* content never spreads wider than this */
+  /* Space at the page edges. It grows on very wide screens to keep content centred. */
+  --page-gutter: max(
+    clamp(1.25rem, 4vw, 3.5rem),
+    (100vw - var(--page-width)) / 2
+  );
+  --header-height: 4.5rem;
+
+  /* The brand shape: how far every olive leans */
+  --olive-tilt: 24deg;
+
+  /* Movement */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --quick: 0.25s;
+}
+
+@media (min-width: 1040px) {
+  :root {
+    --header-height: 5.5rem;
+  }
+}

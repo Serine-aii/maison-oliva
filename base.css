@@ -1,0 +1,108 @@
+/* BASE: default styles for plain HTML elements. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Anything marked "hidden" in the HTML stays hidden, whatever its layout */
+[hidden] {
+  display: none !important;
+}
+
+html {
+  scroll-padding-top: var(
+    --header-height
+  ); /* stops the header covering a section title */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  line-height: 1.06;
+  text-wrap: balance; /* avoids a single word alone on the last line */
+}
+
+h2 {
+  font-size: var(--text-h2);
+}
+
+h4 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.lead {
+  font-size: var(--text-lead);
+  line-height: 1.45;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  color: inherit;
+  font: inherit;
+}
+
+/* A clear outline for people who use the keyboard */
+:focus-visible {
+  outline: 3px solid var(--focus-colour, var(--grove));
+  outline-offset: 4px;
+}
+
+main:focus {
+  outline: none;
+}
+
+/* Smooth scrolling, unless the visitor has asked their device for less motion */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

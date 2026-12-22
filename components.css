@@ -1,0 +1,600 @@
+/* COMPONENTS: reusable pieces that can appear in any section. */
+
+/* Text for screen readers only */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: fixed;
+  top: var(--space-1);
+  left: var(--space-1);
+  z-index: 20;
+  padding: var(--space-1) var(--space-2);
+  background: var(--cream);
+  color: var(--ink);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+.demo-bar {
+  padding: 0.4rem var(--page-gutter);
+  background: var(--ink);
+  color: var(--cream);
+  font-size: var(--text-small);
+  text-align: center;
+}
+
+/* ---------- Logo ---------- */
+.logo {
+  font-family: var(--font-heading);
+  font-size: clamp(1.4rem, 1.25rem + 0.6vw, 1.8rem);
+  letter-spacing: 0.06em;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.logo__olive {
+  display: inline-block;
+  width: 0.75em;
+  height: 0.84em;
+  margin-right: 0.04em;
+  vertical-align: -0.09em;
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 3;
+}
+
+/* ---------- Buttons and links ---------- */
+.button {
+  display: inline-block;
+  padding: 0.95rem 1.8rem;
+  background: var(--grove);
+  color: var(--cream);
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color var(--quick) var(--ease);
+}
+
+.button--gold {
+  background: var(--gold);
+  color: var(--ink);
+}
+
+.text-link {
+  display: inline-block;
+  padding-block: 0.6rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.4em;
+  transition: text-decoration-color var(--quick) var(--ease);
+}
+
+/* Hover styles only where there is a real mouse, so they never stick on phones */
+@media (hover: hover) {
+  .button:hover {
+    background: var(--ink);
+  }
+
+  .button--gold:hover {
+    background: var(--gold-light);
+  }
+
+  .text-link:hover {
+    text-decoration-color: var(--gold);
+    text-decoration-thickness: 2px;
+  }
+}
+
+.button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+button.button {
+  border: 0;
+  cursor: pointer;
+}
+
+.icon {
+  width: 1.35rem;
+  height: 1.35rem;
+  fill: currentColor;
+}
+
+.button--icon {
+  display: inline-flex;
+  gap: 0.7rem;
+  align-items: center;
+}
+
+.icon-button {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+  transition:
+    background-color var(--quick) var(--ease),
+    color var(--quick) var(--ease);
+}
+
+.social {
+  display: flex;
+  gap: 0.6rem;
+}
+
+@media (hover: hover) {
+  .icon-button:hover {
+    border-color: var(--gold);
+    background: var(--gold);
+    color: var(--ink);
+  }
+}
+
+/* ---------- Menu filters ---------- */
+.filters {
+  display: none;
+}
+
+/* The filters need JavaScript. Without it, the full menu is shown. */
+.js .filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 clamp(1.1rem, 2.4vw, 2.2rem);
+}
+
+.filter {
+  position: relative;
+  padding: 0.6rem 0 0.9rem;
+  border: 0;
+  background: none;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: color var(--quick) var(--ease);
+}
+
+/* The same small olive that marks the current link in the navigation */
+.filter::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 8px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--grove);
+  opacity: 0;
+  transform: translate(-50%, -4px) rotate(var(--olive-tilt));
+  transition:
+    opacity var(--quick) var(--ease),
+    transform var(--quick) var(--ease);
+}
+
+.filter:hover,
+.filter[aria-pressed="true"] {
+  color: var(--ink);
+}
+
+.filter[aria-pressed="true"] {
+  font-weight: 600;
+}
+
+.filter[aria-pressed="true"]::after {
+  opacity: 1;
+  transform: translate(-50%, 0) rotate(var(--olive-tilt));
+}
+
+/* ---------- Dishes ---------- */
+.dish {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  gap: 0.35rem var(--space-2);
+  align-content: center;
+  padding-block: 1.1rem;
+  border-top: 1px solid var(--line);
+}
+
+.dish__photo {
+  overflow: hidden;
+  grid-row: span 2;
+  align-self: start;
+}
+
+.dish__photo img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  transition: transform 0.8s var(--ease);
+}
+
+.dish__name {
+  font-size: 1.375rem;
+}
+
+.dish__detail {
+  margin-top: 0.3rem;
+  color: var(--ink-soft);
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.dish__tag {
+  display: inline-grid;
+  place-items: center;
+  width: 1.5em;
+  height: 1.5em;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  color: var(--grove);
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  vertical-align: 0.2em;
+}
+
+/* Keeps the V beside the last word of the name */
+.dish__name span {
+  white-space: nowrap;
+}
+
+.price {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.dish--feature {
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1.1rem var(--space-2);
+  align-content: start;
+  padding: 0 0 var(--space-3);
+  border: 0;
+}
+
+.dish--feature .dish__photo {
+  grid-row: auto;
+  grid-column: 1 / -1;
+}
+
+.dish--feature .dish__photo img {
+  aspect-ratio: 4 / 5;
+}
+
+.dish--feature .dish__name {
+  font-size: clamp(1.75rem, 1.3rem + 1.3vw, 2.5rem);
+}
+
+.dish--feature .price {
+  padding-top: 0.2em;
+  font-size: clamp(1.4rem, 1.2rem + 0.6vw, 1.75rem);
+}
+
+@media (hover: hover) {
+  .dish:hover img {
+    transform: scale(1.04);
+  }
+}
+
+@media (min-width: 1040px) {
+  .dish {
+    grid-template-columns: clamp(12rem, 17vw, 17rem) minmax(0, 1fr) auto;
+    gap: var(--space-3);
+    align-items: center;
+    padding-block: 1.5rem;
+  }
+
+  .dish__photo {
+    grid-row: auto;
+    align-self: center;
+  }
+
+  .dish__photo img {
+    aspect-ratio: 4 / 3;
+  }
+
+  .dish--feature .dish__photo img {
+    aspect-ratio: 8 / 9;
+  }
+
+  .dish__name {
+    font-size: 1.75rem;
+  }
+
+  .price {
+    font-size: 1.5rem;
+  }
+
+  .dish--feature {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    padding: 0;
+  }
+}
+
+/* ---------- Form ---------- */
+.form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3) var(--space-3);
+}
+
+.field {
+  align-content: start;
+}
+
+.field--full {
+  grid-column: 1 / -1;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-weight: 600;
+}
+
+.field input,
+.field select {
+  width: 100%;
+  min-width: 0;
+  height: 3.25rem;
+  padding: 0 0.9rem;
+  border: 1px solid #85846f;
+  border-radius: 0;
+  background: #fffdf8;
+  color: var(--ink);
+  font: inherit;
+  accent-color: var(--grove);
+}
+
+.field [aria-invalid="true"] {
+  border: 2px solid var(--clay);
+}
+
+.field__hint,
+.field__error {
+  margin-top: 0.35rem;
+  font-size: var(--text-small);
+  line-height: 1.4;
+}
+
+.field__hint {
+  color: var(--ink-soft);
+}
+
+.field__error {
+  color: var(--clay);
+  font-weight: 600;
+}
+
+.field__error:empty {
+  display: none;
+}
+
+@media (max-width: 479.98px) {
+  .field {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ---------- Pop-up windows ---------- */
+dialog {
+  color: var(--ink);
+}
+
+.notice {
+  width: min(30rem, calc(100vw - 2.5rem));
+  padding: clamp(1.75rem, 5vw, 3rem);
+  border: 0;
+  background: var(--cream);
+}
+
+.notice h2 {
+  margin-bottom: var(--space-2);
+  font-size: var(--text-h3);
+}
+
+.notice form {
+  margin-top: var(--space-3);
+}
+
+.notice::backdrop {
+  background: rgb(35 38 28 / 0.75);
+}
+
+.lightbox {
+  --focus-colour: var(--gold);
+
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  background: var(--ink);
+  color: var(--cream);
+  touch-action: pan-y pinch-zoom;
+}
+
+.lightbox figure {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: var(--space-2);
+  height: 100%;
+  margin: 0;
+  padding: 4.5rem 1rem 5.5rem;
+}
+
+.lightbox img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.lightbox figcaption {
+  text-align: center;
+}
+
+#lightbox-caption {
+  font-family: var(--font-heading);
+  font-size: 1.375rem;
+}
+
+#lightbox-count {
+  margin-left: 0.6rem;
+  font-size: var(--text-small);
+}
+
+.lightbox__button {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transition: color var(--quick) var(--ease);
+}
+
+.lightbox__button svg {
+  width: 1.75rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+
+.lightbox__button:hover {
+  color: var(--gold);
+}
+
+.lightbox__close {
+  top: 0.6rem;
+  right: 0.6rem;
+}
+
+.lightbox__prev,
+.lightbox__next {
+  bottom: 1rem;
+}
+
+.lightbox__prev {
+  left: calc(50% - 4rem);
+}
+
+.lightbox__next {
+  right: calc(50% - 4rem);
+}
+
+@media (min-width: 700px) {
+  .lightbox figure {
+    padding: 3.5rem 6rem 2rem;
+  }
+
+  .lightbox__prev,
+  .lightbox__next {
+    top: calc(50% - 1.6rem);
+    bottom: auto;
+  }
+
+  .lightbox__prev {
+    left: 1.25rem;
+  }
+
+  .lightbox__next {
+    right: 1.25rem;
+  }
+}
+
+/* ---------- Gentle entrance ----------
+   reveal.js adds "is-waiting" to blocks below the screen
+   and removes it when they scroll into view. */
+[data-reveal] {
+  transition:
+    opacity 0.9s var(--ease),
+    transform 0.9s var(--ease);
+}
+
+[data-reveal].is-waiting {
+  opacity: 0;
+  transform: translateY(2rem);
+}
+
+/* A short fade when the visitor changes menu category */
+.is-entering {
+  animation: enter 0.5s var(--ease);
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+}
+
+/* ---------- Olive photo frame ----------
+   The frame is an ellipse leaning to one side. The photo inside leans back
+   by the same amount, so the picture itself stays straight. */
+.olive-frame {
+  position: relative;
+  width: var(--olive-width, 20rem);
+  aspect-ratio: 4 / 5;
+  transform: rotate(var(--olive-tilt));
+}
+
+.olive-frame picture {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 50%;
+}
+
+.olive-frame img {
+  position: absolute;
+  top: 0;
+  left: -6%;
+  width: 112%;
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+  transform: rotate(calc(var(--olive-tilt) * -1));
+}
+
+/* The thin gold ring */
+.olive-frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+  transform: translate(var(--ring-x, 1.4rem), var(--ring-y, -1.6rem));
+  animation: ring-settle 1.1s var(--ease) both;
+}
+
+@keyframes ring-settle {
+  from {
+    opacity: 0;
+    transform: translate(0, 0);
+  }
+}
